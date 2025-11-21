@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Claims System</title>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav a { margin-right: 12px; }
+        .box { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a asp-controller="Home" asp-action="Dashboard">Dashboard</a> |
+        <a asp-controller="Claim" asp-action="Index">My Claims</a> |
+        <a asp-controller="Claim" asp-action="Create">Submit Claim</a> |
+        <a asp-controller="Coordinator" asp-action="Index">Coordinator</a> |
+        <a asp-controller="Admin" asp-action="Index">Admin</a> |
+        <a asp-controller="Account" asp-action="Logout">Logout</a>
+    </nav>
+    <hr />
+    <div>
+        @RenderBody()
+    </div>
+</body>
+</html>

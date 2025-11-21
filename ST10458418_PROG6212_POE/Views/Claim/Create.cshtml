@@ -1,0 +1,30 @@
+﻿@model ST10458418_PROG6212_POE.Models.Claim
+@{
+    Layout = "_Layout";
+}
+<h2>Submit Claim</h2>
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Contract Code</label><br />
+        <input name="ContractCode" required />
+    </div>
+    <div>
+        <label>Claim Month (YYYY-MM)</label><br />
+        <input type="month" name="claimMonth" required />
+    </div>
+    <div>
+        <label>Hours</label><br />
+        <input type="number" step="0.1" name="Hours" required />
+    </div>
+    <div>
+        <label>Notes</label><br />
+        <textarea name="Notes"></textarea>
+    </div>
+    <div>
+        <label>Attachments</label><br />
+        <input type="file" name="files" multiple />
+    </div>
+    <div style="margin-top:8px;">
+        <button type="submit">Submit Claim</button>
+    </div>
+</form>

@@ -1,0 +1,19 @@
+﻿@{
+    Layout = "_Layout";
+}
+<h2>Login</h2>
+<form method="post" asp-action="Login">
+    <div>
+        <label>Email</label><br />
+        <input name="email" />
+    </div>
+    <div>
+        <label>Password</label><br />
+        <input name="password" type="password" />
+    </div>
+    <div style="margin-top:8px;">
+        <button type="submit">Login</button>
+    </div>
+    <div style="color:red">@ViewBag.Error</div>
+</form>
+<p>Test users: lecturer1@vc.ac.za / LectPass1! | coord1@vc.ac.za / CoordPass1! | hr1@vc.ac.za / HRPass1!</p>

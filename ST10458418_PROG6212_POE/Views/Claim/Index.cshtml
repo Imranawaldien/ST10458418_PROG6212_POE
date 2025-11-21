@@ -1,0 +1,17 @@
+﻿@model IEnumerable<ST10458418_PROG6212_POE.Models.Claim>
+@{
+    Layout = "_Layout";
+}
+<h2>My Claims</h2>
+@if (TempData["Message"] != null)
+{
+    <div style="color:green">@TempData["Message"]</div>
+}
+<p><a asp-action="Create">Submit New Claim</a></p>
+@foreach (var c in Model)
+{
+    <div class="box">
+        <p><strong>Month:</strong> @c.ClaimMonth.ToString("yyyy-MM") | <strong>Hours:</strong> @c.Hours | <strong>Status:</strong> @c.Status</p>
+        <p><a asp-action="Details" asp-route-id="@c.ClaimId">Details</a></p>
+    </div>
+}

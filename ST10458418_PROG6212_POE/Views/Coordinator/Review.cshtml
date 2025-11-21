@@ -1,0 +1,29 @@
+﻿@model ST10458418_PROG6212_POE.Models.Claim
+@{
+    Layout = "_Layout";
+}
+<h2>Review Claim</h2>
+<p>@Model.Lecturer?.Email | Month: @Model.ClaimMonth.ToString("yyyy-MM")</p>
+<p>Hours: @Model.Hours</p>
+<p>Notes: @Model.Notes</p>
+@if (Model.Attachments?.Any() == true)
+{
+    <p>Attachments:</p>
+    <ul>
+        @foreach (var a in Model.Attachments)
+        {
+            <li><a href="@($"/uploads/{a.FileName}")" target="_blank">@a.OriginalFileName</a></li>
+        }
+    </ul>
+}
+<form method="post" asp-action="Action">
+    <input type="hidden" name="claimId" value="@Model.ClaimId" />
+    <div>
+        <label>Comments</label><br />
+        <textarea name="comments"></textarea>
+    </div>
+    <div style="margin-top:8px;">
+        <button name="action" value="APPROVE" type="submit">Approve</button>
+        <button name="action" value="REJECT" type="submit">Reject</button>
+    </div>
+</form>

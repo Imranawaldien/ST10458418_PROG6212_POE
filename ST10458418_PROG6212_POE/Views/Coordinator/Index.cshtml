@@ -1,0 +1,12 @@
+﻿@model IEnumerable<ST10458418_PROG6212_POE.Models.Claim>
+@{
+    Layout = "_Layout";
+}
+<h2>Claims to Review</h2>
+@foreach (var c in Model)
+{
+    <div class="box">
+        <p>@c.Lecturer?.Email | @c.ClaimMonth.ToString("yyyy-MM") | @c.Hours hours</p>
+        <p><a asp-action="Review" asp-route-id="@c.ClaimId">Review</a></p>
+    </div>
+}
